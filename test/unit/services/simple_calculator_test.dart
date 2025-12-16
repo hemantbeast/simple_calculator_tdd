@@ -42,5 +42,21 @@ void main() {
     test('handle some other delimiter in numbers', () {
       expect(service.add('//;\n1;2;3;4'), 10);
     });
+
+    test('custom exception with message', () {
+      try {
+        service.add('1,2,-3');
+      } catch (e) {
+        expect(e.toString(), contains('Negative numbers are not allowed -3'));
+      }
+    });
+
+    test('custom exception with multi message', () {
+      try {
+        service.add('1,2,-3,-4');
+      } catch (e) {
+        expect(e.toString(), contains('Negative numbers are not allowed -3, -4'));
+      }
+    });
   });
 }
