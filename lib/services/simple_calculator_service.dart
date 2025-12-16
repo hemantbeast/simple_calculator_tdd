@@ -25,8 +25,9 @@ class SimpleCalculatorService {
             .map((e) => int.parse(e.trim()))
             .toList();
 
-    if (list.any((e) => e < 0)) {
-      throw Exception('Negative numbers are not allowed');
+    final negatives = list.where((e) => e < 0).toList();
+    if (negatives.isNotEmpty) {
+      throw Exception('Negative numbers are not allowed ${negatives.join(', ')}');
     }
 
     return list.reduce((a, b) => a + b);
