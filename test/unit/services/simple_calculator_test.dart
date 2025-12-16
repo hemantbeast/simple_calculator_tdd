@@ -30,5 +30,17 @@ void main() {
     test('throws exception for negative number', () {
       expect(() => service.add('-1,2'), throwsException);
     });
+
+    test('handles new lines between numbers', () {
+      expect(service.add('1\n2,3'), 6);
+    });
+
+    test('handle delimiter in numbers', () {
+      expect(service.add('//;\n1;2'), 3);
+    });
+
+    test('handle some other delimiter in numbers', () {
+      expect(service.add('//;\n1;2;3;4'), 10);
+    });
   });
 }
